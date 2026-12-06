@@ -1,0 +1,1211 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Betik Naaj · Territorio, Construcción y Lengua Maya</title>
+  <meta name="description" content="Croquis preliminares de referencia, acompañamiento informativo en temas ejidales, construcción y bioconstrucción maya e interpretación español–maya en Yucatán, con visión de economía y desarrollo sostenible." />
+
+  <!-- Tipografías Google Fonts: Plus Jakarta Sans y Lora -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Configuración de colores y fuentes personalizadas en Tailwind -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            selva: '#1E3F2B',
+            milpa: '#3D6B4C',
+            kankab: '#B85D3B',
+            caliza: '#F9F7F2',
+            tinta: '#1F2421',
+            arena: '#EAE5D9'
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            serif: ['"Lora"', 'serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Variables CSS institucionales de Betik Naaj */
+    :root {
+      --color-selva: #1E3F2B;
+      --color-milpa: #3D6B4C;
+      --color-kankab: #B85D3B;
+      --color-caliza: #F9F7F2;
+      --color-blanco: #FFFFFF;
+      --color-tinta: #1F2421;
+      --color-arena: #EAE5D9;
+    }
+
+    body {
+      background-color: var(--color-caliza);
+      color: var(--color-tinta);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    /* Detalle sutil para acordeones FAQ */
+    details > summary {
+      list-style: none;
+    }
+    details > summary::-webkit-details-marker {
+      display: none;
+    }
+    details[open] summary svg.chevron {
+      transform: rotate(180deg);
+    }
+
+    /* Patrón geométrico sutil inspirado en arquitectura y trazo topográfico */
+    .bg-topografia {
+      background-image: radial-gradient(rgba(30, 63, 43, 0.08) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-kankab selection:text-white">
+
+  <!-- =========================================================
+       1. BARRA DE NAVEGACIÓN SUPERIOR FIJA
+       ========================================================= -->
+  <header class="sticky top-0 z-50 bg-caliza/95 backdrop-blur-md border-b border-arena transition-all">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <!-- Marca / Logo Textual -->
+        <a href="#inicio" class="flex items-center gap-3 group">
+          <div class="w-10 h-10 rounded-xl bg-selva text-white flex items-center justify-center shadow-sm group-hover:bg-milpa transition-colors">
+            <!-- Icono SVG: Casa / Territorio y Brújula -->
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 10.5L12 3l9 7.5" />
+              <path d="M5 9.5V19a1 1 0 001 1h12a1 1 0 001-1V9.5" />
+              <path d="M9 20v-6h6v6" />
+            </svg>
+          </div>
+          <div>
+            <span class="block font-serif font-bold text-xl tracking-tight text-selva leading-none">
+              Betik Naaj
+            </span>
+            <span class="block text-xs font-medium text-milpa mt-1">
+              Territorio, Construcción y Lengua Maya
+            </span>
+          </div>
+        </a>
+
+        <!-- Navegación Desktop -->
+        <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-tinta/85" aria-label="Navegación principal">
+          <a href="#inicio" class="hover:text-kankab transition-colors">Inicio</a>
+          <a href="#servicios" class="hover:text-kankab transition-colors">Servicios</a>
+          <a href="#sostenibilidad" class="hover:text-kankab transition-colors">Enfoque Sostenible</a>
+          <a href="#sobre-mi" class="hover:text-kankab transition-colors">Sobre mí</a>
+          <a href="#faq" class="hover:text-kankab transition-colors">Preguntas Frecuentes</a>
+          <a href="#contacto" class="px-4 py-2.5 rounded-xl bg-selva text-white font-semibold hover:bg-milpa transition-colors shadow-sm">
+            Contacto
+          </a>
+        </nav>
+
+        <!-- Botón Menú Hamburguesa Móvil -->
+        <button
+          id="menu-toggle"
+          type="button"
+          class="md:hidden p-2.5 rounded-xl text-selva hover:bg-arena/70 focus:outline-none focus:ring-2 focus:ring-selva"
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+          aria-label="Abrir menú de navegación"
+        >
+          <svg id="icon-open" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+          <svg id="icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Menú Desplegable Móvil -->
+    <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-arena px-4 pt-3 pb-6 space-y-2 shadow-lg">
+      <a href="#inicio" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-tinta hover:bg-caliza">Inicio</a>
+      <a href="#servicios" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-tinta hover:bg-caliza">Servicios</a>
+      <a href="#sostenibilidad" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-tinta hover:bg-caliza">Enfoque Sostenible</a>
+      <a href="#sobre-mi" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-tinta hover:bg-caliza">Sobre mí</a>
+      <a href="#faq" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-tinta hover:bg-caliza">Preguntas Frecuentes</a>
+      <a href="#contacto" class="mobile-link block px-4 py-3 rounded-xl text-base font-semibold bg-selva text-white text-center mt-2">
+        Contacto directo
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <!-- =========================================================
+         2. HERO / PORTADA PRINCIPAL
+         ========================================================= -->
+    <section id="inicio" class="relative bg-topografia border-b border-arena overflow-hidden">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 lg:py-24">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <!-- Columna de Texto Principal -->
+          <div class="lg:col-span-7 space-y-6">
+            <!-- Saludo Bilingüe Destacado -->
+            <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-white border border-arena shadow-sm">
+              <span class="w-2.5 h-2.5 rounded-full bg-kankab animate-pulse"></span>
+              <span class="text-xs sm:text-sm font-semibold text-selva">
+                Ma'alob k'iin — Bienvenido a Betik Naaj · Español y Maaya T'aan
+              </span>
+            </div>
+
+            <h1 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-selva leading-tight">
+              Del reconocimiento de la tierra a la construcción del hogar.
+            </h1>
+
+            <p class="text-base sm:text-lg text-tinta/85 leading-relaxed max-w-2xl">
+              En <strong class="font-semibold text-selva">Betik Naaj</strong> integramos <strong class="font-semibold text-selva">croquis preliminares</strong>, orientación en <strong class="font-semibold text-selva">temas ejidales</strong>, <strong class="font-semibold text-selva">construcción y bioconstrucción maya</strong> e <strong class="font-semibold text-selva">interpretación español–maya</strong>, con enfoque en economía y desarrollo sostenible en Yucatán.
+            </p>
+
+            <!-- Botones de Acción -->
+            <div class="flex flex-col sm:flex-row gap-3.5 pt-2">
+              <a
+                href="#contacto"
+                class="inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-xl bg-kankab text-white font-semibold text-base shadow-md hover:bg-[#a14e30] transition-all"
+              >
+                <!-- Icono WhatsApp / Mensaje -->
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z" />
+                </svg>
+                Consultar por WhatsApp
+              </a>
+
+              <a
+                href="#servicios"
+                class="inline-flex items-center justify-center gap-2 px-6 py-4 rounded-xl bg-white text-selva border border-selva/20 font-semibold text-base hover:bg-arena/50 transition-all"
+              >
+                Ver servicios
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 5v14M19 12l-7 7-7-7" />
+                </svg>
+              </a>
+            </div>
+
+            <!-- Indicadores de Confianza -->
+            <div class="pt-4 grid grid-cols-2 sm:grid-cols-4 gap-3 border-t border-arena/80 text-xs sm:text-sm">
+              <div>
+                <span class="block font-bold text-selva">Topografía</span>
+                <span class="text-tinta/75">Croquis y ubicación</span>
+              </div>
+              <div>
+                <span class="block font-bold text-selva">Enfoque Ejidal</span>
+                <span class="text-tinta/75">Orientación práctica</span>
+              </div>
+              <div>
+                <span class="block font-bold text-selva">Bioconstrucción</span>
+                <span class="text-tinta/75">Obra y técnicas mayas</span>
+              </div>
+              <div>
+                <span class="block font-bold text-selva">Lengua Maya</span>
+                <span class="text-tinta/75">Puente bilingüe</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Columna Visual: Esquema Ilustrativo de Croquis y Vivienda Sostenible -->
+          <div class="lg:col-span-5">
+            <div class="bg-white rounded-2xl p-6 sm:p-7 border border-arena shadow-md relative">
+              <div class="flex items-center justify-between border-b border-arena pb-4 mb-5">
+                <div>
+                  <span class="text-xs font-bold uppercase tracking-wider text-kankab">Ciclo integral del territorio</span>
+                  <h2 class="font-serif font-bold text-lg text-selva">Croquis, Solar y Bioconstrucción</h2>
+                </div>
+                <span class="px-2.5 py-1 rounded-lg bg-caliza text-selva text-xs font-semibold border border-arena">
+                  Norte ↑
+                </span>
+              </div>
+
+              <!-- Ilustración SVG limpia combinando croquis topográfico y arquitectura sostenible maya -->
+              <div class="bg-caliza rounded-xl p-4 border border-arena">
+                <svg viewBox="0 0 360 225" class="w-full h-auto" role="img" aria-label="Ilustración esquemática de un croquis de terreno ejidal con zona de milpa y casa tradicional maya sostenible">
+                  <!-- Cuadrícula suave -->
+                  <g stroke="#DCE2DC" stroke-width="1">
+                    <line x1="0" y1="40" x2="360" y2="40" />
+                    <line x1="0" y1="80" x2="360" y2="80" />
+                    <line x1="0" y1="120" x2="360" y2="120" />
+                    <line x1="0" y1="160" x2="360" y2="160" />
+                    <line x1="60" y1="0" x2="60" y2="225" />
+                    <line x1="120" y1="0" x2="120" y2="225" />
+                    <line x1="180" y1="0" x2="180" y2="225" />
+                    <line x1="240" y1="0" x2="240" y2="225" />
+                    <line x1="300" y1="0" x2="300" y2="225" />
+                  </g>
+
+                  <!-- Camino blanco / brecha de acceso -->
+                  <path d="M 15 195 Q 170 188 345 174" fill="none" stroke="#B85D3B" stroke-width="3" stroke-dasharray="6 4" />
+                  <text x="195" y="203" fill="#B85D3B" font-size="10" font-weight="600" font-family="Plus Jakarta Sans, sans-serif">Brecha / Acceso principal</text>
+
+                  <!-- Polígono de referencia del terreno -->
+                  <polygon points="65,42 275,32 300,148 80,158" fill="rgba(61, 107, 76, 0.12)" stroke="#1E3F2B" stroke-width="2.5" />
+
+                  <!-- División interna: Área de solar / vivienda y área de milpa -->
+                  <line x1="185" y1="36" x2="195" y2="153" stroke="#3D6B4C" stroke-width="1.5" stroke-dasharray="4 4" />
+
+                  <!-- Icono arquitectónico: Casa tradicional / Naaj sostenible en el solar -->
+                  <g transform="translate(95, 62)">
+                    <!-- Techo inclinado estilo huano / palma -->
+                    <path d="M 5 35 Q 40 6 75 35 Z" fill="#B85D3B" />
+                    <!-- Muros de tierra-cal / bajareque / chukum -->
+                    <rect x="14" y="35" width="52" height="32" rx="2" fill="#FFFFFF" stroke="#1E3F2B" stroke-width="2" />
+                    <!-- Puerta -->
+                    <rect x="34" y="47" width="12" height="20" fill="#3D6B4C" />
+                    <text x="11" y="81" fill="#1E3F2B" font-size="10" font-weight="700" font-family="Plus Jakarta Sans, sans-serif">Solar / Naaj</text>
+                  </g>
+
+                  <!-- Etiqueta de área productiva sostenible -->
+                  <text x="206" y="88" fill="#1E3F2B" font-size="11" font-weight="700" font-family="Plus Jakarta Sans, sans-serif">Milpa y</text>
+                  <text x="206" y="103" fill="#3D6B4C" font-size="11" font-weight="600" font-family="Plus Jakarta Sans, sans-serif">Monte local</text>
+
+                  <!-- Vértices / Mojoneras de referencia -->
+                  <circle cx="65" cy="42" r="4.5" fill="#B85D3B" />
+                  <circle cx="275" cy="32" r="4.5" fill="#B85D3B" />
+                  <circle cx="300" cy="148" r="4.5" fill="#B85D3B" />
+                  <circle cx="80" cy="158" r="4.5" fill="#B85D3B" />
+
+                  <!-- Etiquetas de vértices -->
+                  <text x="46" y="34" fill="#1F2421" font-size="10" font-weight="700">V1</text>
+                  <text x="282" y="30" fill="#1F2421" font-size="10" font-weight="700">V2</text>
+                  <text x="306" y="152" fill="#1F2421" font-size="10" font-weight="700">V3</text>
+                  <text x="58" y="165" fill="#1F2421" font-size="10" font-weight="700">V4</text>
+                </svg>
+              </div>
+
+              <div class="mt-4 flex items-start gap-2.5 text-xs text-tinta/80">
+                <svg class="w-4 h-4 text-milpa shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="10" />
+                  <path d="M12 16v-4M12 8h.01" />
+                </svg>
+                <p>
+                  Conectamos la ubicación técnica del terreno con su aprovechamiento responsable y la edificación sostenible de vivienda.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         3. SECCIÓN DE 4 PILARES (2x2) + ENFOQUE SOSTENIBLE
+         ========================================================= -->
+    <section id="servicios" class="py-16 sm:py-20 bg-white border-b border-arena">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Encabezado de sección -->
+        <div class="max-w-3xl mb-12">
+          <span class="text-xs font-bold uppercase tracking-wider text-kankab">Nuestros 4 pilares de servicio</span>
+          <h2 class="font-serif text-2xl sm:text-3xl lg:text-4xl font-bold text-selva mt-2">
+            Acompañamiento integral para tu tierra, tu hogar y tu comunidad
+          </h2>
+          <p class="text-tinta/80 mt-3 text-base sm:text-lg leading-relaxed">
+            Desde el reconocimiento físico de un predio y la orientación ejidal, hasta la construcción en armonía con el entorno y la comunicación bilingüe español–maya.
+          </p>
+        </div>
+
+        <!-- Cuadrícula 2x2 de los 4 Pilares Principales -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
+          <!-- Pilar 1: Croquis y Lectura de Terreno -->
+          <article class="bg-caliza rounded-2xl p-6 sm:p-8 border border-arena flex flex-col justify-between hover:border-milpa/40 transition-all shadow-sm">
+            <div>
+              <div class="w-12 h-12 rounded-xl bg-selva text-white flex items-center justify-center mb-5">
+                <!-- Icono SVG: Mapa / Polígono topográfico -->
+                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21" />
+                  <line x1="9" y1="3" x2="9" y2="18" />
+                  <line x1="15" y1="6" x2="15" y2="21" />
+                </svg>
+              </div>
+              <span class="inline-block text-xs font-semibold text-milpa bg-white px-3 py-1 rounded-full border border-arena mb-3">
+                Topografía Técnica
+              </span>
+              <h3 class="font-serif text-xl sm:text-2xl font-bold text-selva mb-3">
+                1. Croquis y Lectura de Terreno
+              </h3>
+              <p class="text-sm sm:text-base text-tinta/85 leading-relaxed mb-4">
+                Levantamiento preliminar de puntos de referencia, estimación visual de superficies y elaboración de croquis de ubicación para visualizar linderos, niveles básicos, accesos o áreas de desplante antes de acuerdos, cercados o trámites.
+              </p>
+            </div>
+            <div class="pt-4 border-t border-arena text-xs sm:text-sm font-medium text-selva">
+              Ideal para: solares, parcelas, brechas y trazo preliminar antes de construir.
+            </div>
+          </article>
+
+          <!-- Pilar 2: Orientación en Temas Ejidales -->
+          <article class="bg-caliza rounded-2xl p-6 sm:p-8 border border-arena flex flex-col justify-between hover:border-milpa/40 transition-all shadow-sm">
+            <div>
+              <div class="w-12 h-12 rounded-xl bg-selva text-white flex items-center justify-center mb-5">
+                <!-- Icono SVG: Documento / Orientación -->
+                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z" />
+                  <polyline points="14 2 14 8 20 8" />
+                  <line x1="16" y1="13" x2="8" y2="13" />
+                  <line x1="16" y1="17" x2="8" y2="17" />
+                  <polyline points="10 9 9 9 8 9" />
+                </svg>
+              </div>
+              <span class="inline-block text-xs font-semibold text-milpa bg-white px-3 py-1 rounded-full border border-arena mb-3">
+                Experiencia Comunitaria
+              </span>
+              <h3 class="font-serif text-xl sm:text-2xl font-bold text-selva mb-3">
+                2. Orientación en Temas Ejidales
+              </h3>
+              <p class="text-sm sm:text-base text-tinta/85 leading-relaxed mb-4">
+                Acompañamiento informativo sobre procesos internos del ejido, revisión básica de documentación, preparación para asambleas y canalización clara ante instancias agrarias correspondientes.
+              </p>
+            </div>
+            <div class="pt-4 border-t border-arena text-xs sm:text-sm font-medium text-selva">
+              Ideal para: ejidatarios, avecindados, familias y comités locales.
+            </div>
+          </article>
+
+          <!-- Pilar 3: Construcción y Bioconstrucción Maya -->
+          <article class="bg-caliza rounded-2xl p-6 sm:p-8 border border-arena flex flex-col justify-between hover:border-milpa/40 transition-all shadow-sm">
+            <div>
+              <div class="w-12 h-12 rounded-xl bg-kankab text-white flex items-center justify-center mb-5">
+                <!-- Icono SVG: Casa / Construcción -->
+                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M3 10.5L12 3l9 7.5" />
+                  <path d="M5 9.5V19a1 1 0 001 1h12a1 1 0 001-1V9.5" />
+                  <path d="M9 20v-6h6v6" />
+                </svg>
+              </div>
+              <span class="inline-block text-xs font-semibold text-kankab bg-white px-3 py-1 rounded-full border border-arena mb-3">
+                Edificación y Tradición Regional
+              </span>
+              <h3 class="font-serif text-xl sm:text-2xl font-bold text-selva mb-3">
+                3. Construcción y Bioconstrucción Maya
+              </h3>
+              <p class="text-sm sm:text-base text-tinta/85 leading-relaxed mb-4">
+                Albañilería residencial, cimentación y refuerzo estructural, combinados con técnicas tradicionales mayas: <strong>huano, bajareque, maderas regionales, mezclas tierra-cal y acabados artesanales tipo chukum</strong>. Contamos con esquemas flexibles de mano de obra por etapas o fines de semana cuando aportas tus materiales.
+              </p>
+            </div>
+            <div class="pt-4 border-t border-arena text-xs sm:text-sm font-medium text-selva">
+              Ideal para: vivienda rural/residencial, ampliaciones, palapas y obra por etapas.
+            </div>
+          </article>
+
+          <!-- Pilar 4: Apoyo e Interpretación Español–Maya -->
+          <article class="bg-caliza rounded-2xl p-6 sm:p-8 border border-arena flex flex-col justify-between hover:border-milpa/40 transition-all shadow-sm">
+            <div>
+              <div class="w-12 h-12 rounded-xl bg-milpa text-white flex items-center justify-center mb-5">
+                <!-- Icono SVG: Diálogo / Lengua -->
+                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z" />
+                  <path d="M8 9h8" />
+                  <path d="M8 13h5" />
+                </svg>
+              </div>
+              <span class="inline-block text-xs font-semibold text-milpa bg-white px-3 py-1 rounded-full border border-arena mb-3">
+                Español – Maaya T'aan
+              </span>
+              <h3 class="font-serif text-xl sm:text-2xl font-bold text-selva mb-3">
+                4. Apoyo e Interpretación Español–Maya
+              </h3>
+              <p class="text-sm sm:text-base text-tinta/85 leading-relaxed mb-4">
+                Traducción e interpretación oral o escrita en reuniones ejidales, visitas de campo, supervisión en obra, lectura de documentos y gestiones comunitarias con fidelidad cultural, precisión y profundo respeto.
+              </p>
+            </div>
+            <div class="pt-4 border-t border-arena text-xs sm:text-sm font-medium text-selva">
+              Ideal para: hablantes de maya, talleres, obra en comunidades y gestiones.
+            </div>
+          </article>
+        </div>
+
+        <!-- Banner Transversal: Enfoque de Economía y Desarrollo Sostenible -->
+        <div id="sostenibilidad" class="mt-10 rounded-2xl bg-selva text-white p-7 sm:p-9 lg:p-10 shadow-md relative overflow-hidden">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+            <div class="lg:col-span-8 space-y-3">
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-xs font-semibold tracking-wide text-caliza">
+                <!-- Icono SVG: Hoja / Sostenibilidad -->
+                <svg class="w-4 h-4 text-kankab" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M11 20A7 7 0 019.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10z" />
+                  <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12" />
+                </svg>
+                Eje Transversal · Licenciatura en Economía y Desarrollo Sostenible
+              </div>
+              <h3 class="font-serif text-2xl sm:text-3xl font-bold leading-snug">
+                Enfoque de Economía y Desarrollo Sostenible
+              </h3>
+              <p class="text-white/90 text-sm sm:text-base leading-relaxed">
+                Unimos el ordenamiento responsable de la tierra con el uso inteligente de materiales locales y técnicas de bajo impacto. Ya sea al delimitar una parcela o al construir una vivienda con recursos de la región, buscamos fortalecer la <strong>economía familiar</strong>, impulsar prácticas de <strong>economía circular</strong> y cuidar el ecosistema yucateco.
+              </p>
+            </div>
+            <div class="lg:col-span-4 flex lg:justify-end">
+              <a
+                href="#contacto"
+                class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-white text-selva font-semibold text-sm sm:text-base hover:bg-caliza transition-colors"
+              >
+                Platicar sobre tu proyecto
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M12 5l7 7-7 7" />
+                </svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         4. SECCIÓN "¿CÓMO TRABAJAMOS?" (3 PASOS NUMERADOS)
+         ========================================================= -->
+    <section class="py-16 sm:py-20 bg-caliza border-b border-arena">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+          <span class="text-xs font-bold uppercase tracking-wider text-kankab">Proceso claro y sin rodeos</span>
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-selva mt-2">
+            ¿Cómo trabajamos en Betik Naaj?
+          </h2>
+          <p class="text-tinta/80 mt-2 text-base">
+            Tres pasos sencillos para atender tu consulta de terreno, gestión ejidal, obra o interpretación.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+          <!-- Paso 1 -->
+          <div class="bg-white rounded-2xl p-6 sm:p-7 border border-arena shadow-sm">
+            <div class="w-10 h-10 rounded-full bg-kankab text-white font-bold flex items-center justify-center text-lg mb-4">
+              1
+            </div>
+            <h3 class="font-serif text-lg font-bold text-selva mb-2">
+              Escuchamos tu caso (en español o en maya)
+            </h3>
+            <p class="text-sm text-tinta/80 leading-relaxed">
+              Nos cuentas por mensaje o llamada qué necesitas ubicar, revisar, construir o traducir, sin tecnicismos innecesarios y en el idioma en que te sientas más cómodo.
+            </p>
+          </div>
+
+          <!-- Paso 2 -->
+          <div class="bg-white rounded-2xl p-6 sm:p-7 border border-arena shadow-sm">
+            <div class="w-10 h-10 rounded-full bg-milpa text-white font-bold flex items-center justify-center text-lg mb-4">
+              2
+            </div>
+            <h3 class="font-serif text-lg font-bold text-selva mb-2">
+              Revisamos el terreno, la obra o la información
+            </h3>
+            <p class="text-sm text-tinta/80 leading-relaxed">
+              Definimos juntos si tu proyecto requiere visita en campo para croquis preliminar, planeación por etapas de construcción, revisión básica de documentos o acompañamiento bilingüe.
+            </p>
+          </div>
+
+          <!-- Paso 3 -->
+          <div class="bg-white rounded-2xl p-6 sm:p-7 border border-arena shadow-sm">
+            <div class="w-10 h-10 rounded-full bg-selva text-white font-bold flex items-center justify-center text-lg mb-4">
+              3
+            </div>
+            <h3 class="font-serif text-lg font-bold text-selva mb-2">
+              Entregamos resultados con claridad y confianza
+            </h3>
+            <p class="text-sm text-tinta/80 leading-relaxed">
+              Recibes tu croquis de referencia, tu ruta de orientación ejidal, el avance de tu obra o el apoyo de interpretación con explicaciones transparentes en cada paso.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         5. SECCIÓN "SOBRE MÍ" Y AVISO DE ALCANCE PROFESIONAL
+         ========================================================= -->
+    <section id="sobre-mi" class="py-16 sm:py-20 bg-white border-b border-arena">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+          <!-- Perfil de Ismael Dzul May -->
+          <div class="lg:col-span-7 space-y-5">
+            <span class="text-xs font-bold uppercase tracking-wider text-kankab">Quién te atiende</span>
+            <h2 class="font-serif text-2xl sm:text-3xl font-bold text-selva">
+              Ismael Dzul May
+            </h2>
+            <p class="text-base text-tinta/85 leading-relaxed">
+              Fundador de <strong>Betik Naaj</strong> en Yucatán (<em>"hacer casa / edificar hogar"</em> en lengua maya). Mi labor une el conocimiento práctico del terreno y la construcción tradicional con el estudio académico de la sostenibilidad y el respeto a nuestra lengua originaria.
+            </p>
+
+            <!-- Lista de credenciales y formación -->
+            <ul class="space-y-3 pt-1">
+              <li class="flex items-start gap-3">
+                <span class="w-6 h-6 rounded-full bg-caliza border border-arena text-selva flex items-center justify-center shrink-0 mt-0.5 font-bold text-xs">✓</span>
+                <span class="text-sm sm:text-base text-tinta/90">
+                  <strong>Estudiante activo de la Licenciatura en Economía y Desarrollo Sostenible</strong>, integrando el análisis económico, ambiental y de aprovechamiento responsable de recursos.
+                </span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="w-6 h-6 rounded-full bg-caliza border border-arena text-selva flex items-center justify-center shrink-0 mt-0.5 font-bold text-xs">✓</span>
+                <span class="text-sm sm:text-base text-tinta/90">
+                  <strong>Técnico Topógrafo y especialista en Cimentación</strong> (certificado en Capacítate para el Empleo), enfocado en reconocimiento físico, croquis de referencia y desplante seguro.
+                </span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="w-6 h-6 rounded-full bg-caliza border border-arena text-selva flex items-center justify-center shrink-0 mt-0.5 font-bold text-xs">✓</span>
+                <span class="text-sm sm:text-base text-tinta/90">
+                  <strong>Constructor y practicante de Bioconstrucción Maya</strong>, con experiencia en albañilería residencial, refuerzo estructural, huano, bajareque, tierra-cal y acabados artesanales chukum.
+                </span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="w-6 h-6 rounded-full bg-caliza border border-arena text-selva flex items-center justify-center shrink-0 mt-0.5 font-bold text-xs">✓</span>
+                <span class="text-sm sm:text-base text-tinta/90">
+                  <strong>Intérprete de lengua maya en capacitación y asesor ejidal por experiencia</strong>, acompañando con claridad procesos comunitarios en Mérida y municipios de Yucatán.
+                </span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Recuadro Transparente de Alcance Profesional -->
+          <div class="lg:col-span-5">
+            <div class="bg-caliza rounded-2xl p-6 sm:p-7 border-l-4 border-kankab border-t border-r border-b border-arena shadow-sm">
+              <div class="flex items-center gap-2.5 text-selva font-serif font-bold text-lg mb-3">
+                <svg class="w-5 h-5 text-kankab shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                </svg>
+                <span>Alcance de los Servicios</span>
+              </div>
+              <p class="text-sm text-tinta/85 leading-relaxed mb-3">
+                En <strong>Betik Naaj</strong> trabajamos con total transparencia y ética profesional para brindarte certeza sobre cada servicio:
+              </p>
+              <ul class="space-y-2.5 text-xs sm:text-sm text-tinta/85 leading-relaxed">
+                <li class="flex items-start gap-2">
+                  <span class="text-kankab font-bold">•</span>
+                  <span>
+                    <strong>Croquis preliminares:</strong> Los levantamientos y croquis elaborados son de carácter <em>preliminar, técnico-informativo y de referencia visual</em>. No sustituyen planos topográficos oficiales, cédulas catastrales ni peritajes firmados por ingeniería colegiada.
+                  </span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="text-kankab font-bold">•</span>
+                  <span>
+                    <strong>Orientación ejidal:</strong> El acompañamiento en asuntos ejidales es <em>estrictamente informativo y de gestión comunitaria</em>. No sustituye la representación jurídica de un abogado agrario ni las resoluciones oficiales del RAN o la Procuraduría Agraria.
+                  </span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="text-kankab font-bold">•</span>
+                  <span>
+                    <strong>Construcción y bioconstrucción:</strong> Ejecutamos trabajos de albañilería residencial ligera, cimentación, acabados y técnicas tradicionales mayas. Para edificaciones de gran escala o complejidad estructural, recomendamos contar con memoria de cálculo firmada por ingeniería civil.
+                  </span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         6. SECCIÓN DE PREGUNTAS FRECUENTES (FAQ)
+         ========================================================= -->
+    <section id="faq" class="py-16 sm:py-20 bg-caliza border-b border-arena">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-10">
+          <span class="text-xs font-bold uppercase tracking-wider text-kankab">Dudas habituales</span>
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-selva mt-2">
+            Preguntas Frecuentes
+          </h2>
+        </div>
+
+        <div class="space-y-4">
+          <!-- Pregunta 1 -->
+          <details class="group bg-white rounded-2xl border border-arena p-5 sm:p-6 shadow-sm" open>
+            <summary class="flex items-center justify-between gap-4 cursor-pointer font-serif font-bold text-base sm:text-lg text-selva">
+              <span>¿Un croquis preliminar sirve para conocer las medidas aproximadas y ubicar mi construcción?</span>
+              <svg class="chevron w-5 h-5 text-kankab shrink-0 transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="6 9 12 15 18 9" />
+              </svg>
+            </summary>
+            <p class="mt-3 text-sm sm:text-base text-tinta/85 leading-relaxed border-t border-arena pt-3">
+              Sí. Un croquis preliminar te permite visualizar la forma de tu terreno, ubicar vértices o mojoneras de referencia, estimar superficies aproximadas y definir dónde conviene desplantar una vivienda o área de cultivo antes de iniciar obra o realizar acuerdos familiares.
+            </p>
+          </details>
+
+          <!-- Pregunta 2 -->
+          <details class="group bg-white rounded-2xl border border-arena p-5 sm:p-6 shadow-sm">
+            <summary class="flex items-center justify-between gap-4 cursor-pointer font-serif font-bold text-base sm:text-lg text-selva">
+              <span>¿Cómo funcionan los trabajos de construcción y bioconstrucción por etapas?</span>
+              <svg class="chevron w-5 h-5 text-kankab shrink-0 transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="6 9 12 15 18 9" />
+              </svg>
+            </summary>
+            <p class="mt-3 text-sm sm:text-base text-tinta/85 leading-relaxed border-t border-arena pt-3">
+              Nos adaptamos a tu presupuesto y tiempos. Realizamos trabajos de cimentación, muros, refuerzos, acabados tipo chukum y técnicas tradicionales mayas (huano, bajareque, maderas de la región y tierra-cal), incluyendo modalidad de <strong>mano de obra por etapas o fines de semana</strong> cuando tú aportas los materiales.
+            </p>
+          </details>
+
+          <!-- Pregunta 3 -->
+          <details class="group bg-white rounded-2xl border border-arena p-5 sm:p-6 shadow-sm">
+            <summary class="flex items-center justify-between gap-4 cursor-pointer font-serif font-bold text-base sm:text-lg text-selva">
+              <span>¿Pueden acompañarme a una reunión, obra o trámite para traducir del maya al español?</span>
+              <svg class="chevron w-5 h-5 text-kankab shrink-0 transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="6 9 12 15 18 9" />
+              </svg>
+            </summary>
+            <p class="mt-3 text-sm sm:text-base text-tinta/85 leading-relaxed border-t border-arena pt-3">
+              Por supuesto. Ofrecemos apoyo de interpretación oral y lectura explicada de documentos en <strong>maaya t'aan y español</strong> en reuniones ejidales, recorridos de campo, supervisión de obra o gestiones administrativas, asegurando entendimiento mutuo y respeto cultural.
+            </p>
+          </details>
+
+          <!-- Pregunta 4 -->
+          <details class="group bg-white rounded-2xl border border-arena p-5 sm:p-6 shadow-sm">
+            <summary class="flex items-center justify-between gap-4 cursor-pointer font-serif font-bold text-base sm:text-lg text-selva">
+              <span>¿Atienden solo en Mérida o también en otros municipios de Yucatán?</span>
+              <svg class="chevron w-5 h-5 text-kankab shrink-0 transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="6 9 12 15 18 9" />
+              </svg>
+            </summary>
+            <p class="mt-3 text-sm sm:text-base text-tinta/85 leading-relaxed border-t border-arena pt-3">
+              Atendemos tanto en <strong>Mérida y sus comisarías</strong> como en <strong>municipios del interior de Yucatán</strong> mediante visitas programadas a campo u obra. También brindamos orientación inicial y revisión documental de forma remota por WhatsApp.
+            </p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         7. SECCIÓN DE CONTACTO Y GENERADOR DE MENSAJE WHATSAPP
+         ========================================================= -->
+    <section id="contacto" class="py-16 sm:py-20 bg-white">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+          <!-- Columna Izquierda: Información de contacto -->
+          <div class="lg:col-span-5 space-y-6">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-kankab">Contacto directo</span>
+              <h2 class="font-serif text-2xl sm:text-3xl font-bold text-selva mt-2">
+                Platiquemos sobre tu terreno, obra o consulta
+              </h2>
+              <p class="text-tinta/80 mt-3 text-base leading-relaxed">
+                Escríbenos en español o en lengua maya. Selecciona el servicio que necesitas y envía tu mensaje directamente por WhatsApp.
+              </p>
+            </div>
+            <div class="pt-4 border-t border-arena text-xs font-medium text-selva">
+              Ideal para: solares, parcelas, brechas y reconocimiento físico previo.
+            </div>
+          </article>
+
+          <!-- Tarjeta 2: Orientación en Temas Ejidales -->
+          <article class="bg-caliza rounded-2xl p-6 sm:p-7 border border-arena flex flex-col justify-between hover:border-milpa/40 transition-all shadow-sm">
+            <div>
+              <div class="w-12 h-12 rounded-xl bg-selva text-white flex items-center justify-center mb-5">
+                <!-- Icono SVG: Documento / Orientación -->
+                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z" />
+                  <polyline points="14 2 14 8 20 8" />
+                  <line x1="16" y1="13" x2="8" y2="13" />
+                  <line x1="16" y1="17" x2="8" y2="17" />
+                  <polyline points="10 9 9 9 8 9" />
+                </svg>
+              </div>
+              <span class="inline-block text-xs font-semibold text-milpa bg-white px-3 py-1 rounded-full border border-arena mb-3">
+                Experiencia Comunitaria
+              </span>
+              <h3 class="font-serif text-xl font-bold text-selva mb-3">
+                Orientación en Temas Ejidales
+              </h3>
+              <p class="text-sm sm:text-base text-tinta/85 leading-relaxed mb-4">
+                Acompañamiento informativo sobre procesos internos del ejido, revisión básica de documentación, preparación para asambleas y canalización clara ante instancias agrarias correspondientes.
+              </p>
+            </div>
+            <div class="pt-4 border-t border-arena text-xs font-medium text-selva">
+              Ideal para: ejidatarios, avecindados, familias y comités locales.
+            </div>
+          </article>
+
+          <!-- Tarjeta 3: Apoyo e Interpretación Español–Maya -->
+          <article class="bg-caliza rounded-2xl p-6 sm:p-7 border border-arena flex flex-col justify-between hover:border-milpa/40 transition-all shadow-sm">
+            <div>
+              <div class="w-12 h-12 rounded-xl bg-kankab text-white flex items-center justify-center mb-5">
+                <!-- Icono SVG: Diálogo / Lengua -->
+                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z" />
+                  <path d="M8 9h8" />
+                  <path d="M8 13h5" />
+                </svg>
+              </div>
+              <span class="inline-block text-xs font-semibold text-kankab bg-white px-3 py-1 rounded-full border border-arena mb-3">
+                Español – Maaya T'aan
+              </span>
+              <h3 class="font-serif text-xl font-bold text-selva mb-3">
+                Apoyo e Interpretación Español–Maya
+              </h3>
+              <p class="text-sm sm:text-base text-tinta/85 leading-relaxed mb-4">
+                Traducción e interpretación oral o escrita en reuniones, visitas de campo, lectura de documentos y gestiones comunitarias con fidelidad cultural, precisión y profundo respeto.
+              </p>
+            </div>
+            <div class="pt-4 border-t border-arena text-xs font-medium text-selva">
+              Ideal para: hablantes de maya, talleres, reuniones y técnicos en campo.
+            </div>
+          </article>
+        </div>
+
+        <!-- Banner Transversal: Enfoque de Economía y Desarrollo Sostenible -->
+        <div id="sostenibilidad" class="mt-10 rounded-2xl bg-selva text-white p-7 sm:p-9 lg:p-10 shadow-md relative overflow-hidden">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+            <div class="lg:col-span-8 space-y-3">
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-xs font-semibold tracking-wide text-caliza">
+                <!-- Icono SVG: Hoja / Sostenibilidad -->
+                <svg class="w-4 h-4 text-kankab" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M11 20A7 7 0 019.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10z" />
+                  <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12" />
+                </svg>
+                Eje Transversal · Licenciatura en Economía y Desarrollo Sostenible
+              </div>
+              <h3 class="font-serif text-2xl sm:text-3xl font-bold leading-snug">
+                Enfoque de Economía y Desarrollo Sostenible
+              </h3>
+              <p class="text-white/90 text-sm sm:text-base leading-relaxed">
+                Cada lectura del territorio y cada orientación busca fortalecer el <strong>ordenamiento responsable de la tierra</strong>, la <strong>economía familiar</strong> y el <strong>aprovechamiento sostenible de los recursos comunitarios</strong>. Brindamos también orientación inicial para organizar proyectos rurales, iniciativas productivas locales y prácticas de economía circular con identidad territorial.
+              </p>
+            </div>
+            <div class="lg:col-span-4 flex lg:justify-end">
+              <a
+                href="#contacto"
+                class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-white text-selva font-semibold text-sm sm:text-base hover:bg-caliza transition-colors"
+              >
+                Platicar sobre un proyecto
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M12 5l7 7-7 7" />
+                </svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         4. SECCIÓN "¿CÓMO TRABAJAMOS?" (3 PASOS NUMERADOS)
+         ========================================================= -->
+    <section class="py-16 sm:py-20 bg-caliza border-b border-arena">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+          <span class="text-xs font-bold uppercase tracking-wider text-kankab">Proceso claro y sin rodeos</span>
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-selva mt-2">
+            ¿Cómo trabajamos en Betik Naaj?
+          </h2>
+          <p class="text-tinta/80 mt-2 text-base">
+            Tres pasos sencillos para atender tu consulta desde el primer mensaje hasta la entrega.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+          <!-- Paso 1 -->
+          <div class="bg-white rounded-2xl p-6 sm:p-7 border border-arena shadow-sm">
+            <div class="w-10 h-10 rounded-full bg-kankab text-white font-bold flex items-center justify-center text-lg mb-4">
+              1
+            </div>
+            <h3 class="font-serif text-lg font-bold text-selva mb-2">
+              Escuchamos tu caso (en español o en maya)
+            </h3>
+            <p class="text-sm text-tinta/80 leading-relaxed">
+              Nos cuentas por mensaje o llamada qué necesitas ubicar, revisar o traducir, sin tecnicismos innecesarios y en el idioma en que te sientas más cómodo.
+            </p>
+          </div>
+
+          <!-- Paso 2 -->
+          <div class="bg-white rounded-2xl p-6 sm:p-7 border border-arena shadow-sm">
+            <div class="w-10 h-10 rounded-full bg-milpa text-white font-bold flex items-center justify-center text-lg mb-4">
+              2
+            </div>
+            <h3 class="font-serif text-lg font-bold text-selva mb-2">
+              Revisamos el terreno o la información
+            </h3>
+            <p class="text-sm text-tinta/80 leading-relaxed">
+              Definimos juntos si tu caso requiere visita de reconocimiento en campo para croquis preliminar, revisión básica de documentos o acompañamiento bilingüe.
+            </p>
+          </div>
+
+          <!-- Paso 3 -->
+          <div class="bg-white rounded-2xl p-6 sm:p-7 border border-arena shadow-sm">
+            <div class="w-10 h-10 rounded-full bg-selva text-white font-bold flex items-center justify-center text-lg mb-4">
+              3
+            </div>
+            <h3 class="font-serif text-lg font-bold text-selva mb-2">
+              Entregamos claridad y respaldo técnico-informativo
+            </h3>
+            <p class="text-sm text-tinta/80 leading-relaxed">
+              Recibes tu croquis de referencia, tu ruta de orientación ejidal o el apoyo de interpretación con explicaciones transparentes para que tomes decisiones informadas.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         5. SECCIÓN "SOBRE MÍ" Y AVISO DE ALCANCE PROFESIONAL
+         ========================================================= -->
+    <section id="sobre-mi" class="py-16 sm:py-20 bg-white border-b border-arena">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+          <!-- Perfil de Ismael Dzul May -->
+          <div class="lg:col-span-7 space-y-5">
+            <span class="text-xs font-bold uppercase tracking-wider text-kankab">Quién te atiende</span>
+            <h2 class="font-serif text-2xl sm:text-3xl font-bold text-selva">
+              Ismael Dzul May
+            </h2>
+            <p class="text-base text-tinta/85 leading-relaxed">
+              Fundador de <strong>Betik Naaj</strong> en Yucatán. Mi trabajo nace de unir la formación técnica en campo con el respeto a la lengua maya y una visión sostenible del territorio comunitario.
+            </p>
+
+            <!-- Lista de credenciales y formación -->
+            <ul class="space-y-3 pt-1">
+              <li class="flex items-start gap-3">
+                <span class="w-6 h-6 rounded-full bg-caliza border border-arena text-selva flex items-center justify-center shrink-0 mt-0.5 font-bold text-xs">✓</span>
+                <span class="text-sm sm:text-base text-tinta/90">
+                  <strong>Técnico Topógrafo</strong> (formación acreditada en Capacítate para el Empleo), enfocado en reconocimiento físico y croquis de referencia.
+                </span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="w-6 h-6 rounded-full bg-caliza border border-arena text-selva flex items-center justify-center shrink-0 mt-0.5 font-bold text-xs">✓</span>
+                <span class="text-sm sm:text-base text-tinta/90">
+                  <strong>Estudiante activo de la Licenciatura en Economía y Desarrollo Sostenible</strong>, integrando el análisis económico, ambiental y de ordenamiento rural.
+                </span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="w-6 h-6 rounded-full bg-caliza border border-arena text-selva flex items-center justify-center shrink-0 mt-0.5 font-bold text-xs">✓</span>
+                <span class="text-sm sm:text-base text-tinta/90">
+                  <strong>Intérprete de lengua maya en capacitación</strong>, comprometido con la comunicación fiel entre comunidades mayahablantes e instituciones.
+                </span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="w-6 h-6 rounded-full bg-caliza border border-arena text-selva flex items-center justify-center shrink-0 mt-0.5 font-bold text-xs">✓</span>
+                <span class="text-sm sm:text-base text-tinta/90">
+                  <strong>Asesor por experiencia práctica en dinámica ejidal</strong> en Yucatán, acompañando procesos internos y organización comunitaria.
+                </span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Recuadro Transparente de Alcance Profesional -->
+          <div class="lg:col-span-5">
+            <div class="bg-caliza rounded-2xl p-6 sm:p-7 border-l-4 border-kankab border-t border-r border-b border-arena shadow-sm">
+              <div class="flex items-center gap-2.5 text-selva font-serif font-bold text-lg mb-3">
+                <svg class="w-5 h-5 text-kankab shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                </svg>
+                <span>Alcance de los Servicios</span>
+              </div>
+              <p class="text-sm text-tinta/85 leading-relaxed mb-3">
+                En <strong>Betik Naaj</strong> trabajamos con total transparencia y ética profesional para brindarte certeza sobre lo que entregamos:
+              </p>
+              <ul class="space-y-2.5 text-xs sm:text-sm text-tinta/85 leading-relaxed">
+                <li class="flex items-start gap-2">
+                  <span class="text-kankab font-bold">•</span>
+                  <span>
+                    <strong>Croquis preliminares:</strong> Los levantamientos y croquis elaborados son de carácter <em>preliminar, técnico-informativo y de referencia visual</em>. No sustituyen planos topográficos oficiales, cédulas catastrales ni peritajes firmados por ingeniería colegiada.
+                  </span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="text-kankab font-bold">•</span>
+                  <span>
+                    <strong>Orientación ejidal:</strong> El acompañamiento en asuntos ejidales es <em>estrictamente informativo y de gestión comunitaria</em>. No sustituye la representación jurídica de un abogado agrario ni las resoluciones oficiales del Registro Agrario Nacional (RAN) o la Procuraduría Agraria.
+                  </span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         6. SECCIÓN DE PREGUNTAS FRECUENTES (FAQ)
+         ========================================================= -->
+    <section id="faq" class="py-16 sm:py-20 bg-caliza border-b border-arena">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-10">
+          <span class="text-xs font-bold uppercase tracking-wider text-kankab">Dudas habituales</span>
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-selva mt-2">
+            Preguntas Frecuentes
+          </h2>
+        </div>
+
+        <div class="space-y-4">
+          <!-- Pregunta 1 -->
+          <details class="group bg-white rounded-2xl border border-arena p-5 sm:p-6 shadow-sm" open>
+            <summary class="flex items-center justify-between gap-4 cursor-pointer font-serif font-bold text-base sm:text-lg text-selva">
+              <span>¿Un croquis preliminar sirve para conocer las medidas aproximadas de mi terreno?</span>
+              <svg class="chevron w-5 h-5 text-kankab shrink-0 transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="6 9 12 15 18 9" />
+              </svg>
+            </summary>
+            <p class="mt-3 text-sm sm:text-base text-tinta/85 leading-relaxed border-t border-arena pt-3">
+              Sí. Un croquis preliminar te permite visualizar la forma de tu terreno, ubicar vértices o mojoneras de referencia, estimar superficies aproximadas y señalar colindancias o accesos. Es muy útil para acuerdos familiares, ordenamiento interno o revisión previa antes de contratar un levantamiento oficial.
+            </p>
+          </details>
+
+          <!-- Pregunta 2 -->
+          <details class="group bg-white rounded-2xl border border-arena p-5 sm:p-6 shadow-sm">
+            <summary class="flex items-center justify-between gap-4 cursor-pointer font-serif font-bold text-base sm:text-lg text-selva">
+              <span>¿Pueden acompañarme a una reunión o trámite para traducir del maya al español?</span>
+              <svg class="chevron w-5 h-5 text-kankab shrink-0 transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="6 9 12 15 18 9" />
+              </svg>
+            </summary>
+            <p class="mt-3 text-sm sm:text-base text-tinta/85 leading-relaxed border-t border-arena pt-3">
+              Por supuesto. Ofrecemos apoyo de interpretación oral y lectura explicada de documentos en <strong>maaya t'aan y español</strong>, tanto en reuniones comunitarias, recorridos de campo o gestiones administrativas, asegurando que comprendas cada detalle antes de tomar una decisión.
+            </p>
+          </details>
+
+          <!-- Pregunta 3 -->
+          <details class="group bg-white rounded-2xl border border-arena p-5 sm:p-6 shadow-sm">
+            <summary class="flex items-center justify-between gap-4 cursor-pointer font-serif font-bold text-base sm:text-lg text-selva">
+              <span>¿Cómo aporta la Economía y Desarrollo Sostenible a mi parcela o proyecto?</span>
+              <svg class="chevron w-5 h-5 text-kankab shrink-0 transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="6 9 12 15 18 9" />
+              </svg>
+            </summary>
+            <p class="mt-3 text-sm sm:text-base text-tinta/85 leading-relaxed border-t border-arena pt-3">
+              Aporta una mirada integral: no solo vemos el terreno como un polígono, sino como un espacio productivo y ecológico. Te ayudamos a identificar áreas de cultivo, zonas de conservación o aprovechamiento responsable para que tu parcela o proyecto comunitario sea viable a largo plazo y cuide los recursos naturales.
+            </p>
+          </details>
+
+          <!-- Pregunta 4 -->
+          <details class="group bg-white rounded-2xl border border-arena p-5 sm:p-6 shadow-sm">
+            <summary class="flex items-center justify-between gap-4 cursor-pointer font-serif font-bold text-base sm:text-lg text-selva">
+              <span>¿Atienden solo en Mérida o también en otros municipios de Yucatán?</span>
+              <svg class="chevron w-5 h-5 text-kankab shrink-0 transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="6 9 12 15 18 9" />
+              </svg>
+            </summary>
+            <p class="mt-3 text-sm sm:text-base text-tinta/85 leading-relaxed border-t border-arena pt-3">
+              Atendemos tanto en <strong>Mérida y sus comisarías</strong> como en <strong>municipios del interior de Yucatán</strong> mediante visitas programadas a campo. Además, brindamos orientación inicial y revisión documental de forma remota por WhatsApp o llamada.
+            </p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         7. SECCIÓN DE CONTACTO Y GENERADOR DE MENSAJE WHATSAPP
+         ========================================================= -->
+    <section id="contacto" class="py-16 sm:py-20 bg-white">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+          <!-- Columna Izquierda: Información de contacto -->
+          <div class="lg:col-span-5 space-y-6">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-kankab">Contacto directo</span>
+              <h2 class="font-serif text-2xl sm:text-3xl font-bold text-selva mt-2">
+                Platiquemos sobre tu terreno o consulta
+              </h2>
+              <p class="text-tinta/80 mt-3 text-base leading-relaxed">
+                Escríbenos en español o en lengua maya. Prepara tu mensaje aquí y envíalo directamente por WhatsApp con un clic.
+              </p>
+            </div>
+
+            <div class="bg-caliza rounded-2xl p-6 border border-arena space-y-4">
+              <div class="flex items-start gap-3.5">
+                <div class="w-9 h-9 rounded-lg bg-selva text-white flex items-center justify-center shrink-0">
+                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z" />
+                    <circle cx="12" cy="10" r="3" />
+                  </svg>
+                </div>
+                <div>
+                  <h3 class="font-bold text-sm text-selva">Cobertura de atención</h3>
+                  <p class="text-sm text-tinta/80">Mérida, comisarías y municipios de Yucatán (presencial en campo y orientación remota).</p>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-3.5">
+                <div class="w-9 h-9 rounded-lg bg-milpa text-white flex items-center justify-center shrink-0">
+                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z" />
+                  </svg>
+                </div>
+                <div>
+                  <h3 class="font-bold text-sm text-selva">Idiomas de atención</h3>
+                  <p class="text-sm text-tinta/80">Español y Lengua Maya (Maaya t'aan).</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Columna Derecha: Formulario rápido hacia WhatsApp -->
+          <div class="lg:col-span-7">
+            <form id="whatsapp-form" class="bg-caliza rounded-2xl p-6 sm:p-8 border border-arena shadow-sm space-y-5">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="nombre" class="block text-sm font-semibold text-selva mb-1.5">
+                    Tu nombre (opcional)
+                  </label>
+                  <input
+                    type="text"
+                    id="nombre"
+                    name="nombre"
+                    placeholder="Ej. Don José / María"
+                    class="w-full px-4 py-3 rounded-xl bg-white border border-arena text-tinta focus:outline-none focus:ring-2 focus:ring-selva"
+                  />
+                </div>
+
+                <div>
+                  <label for="municipio" class="block text-sm font-semibold text-selva mb-1.5">
+                    Municipio o localidad
+                  </label>
+                  <input
+                    type="text"
+                    id="municipio"
+                    name="municipio"
+                    placeholder="Ej. Mérida, Hunucmá, Izamal..."
+                    class="w-full px-4 py-3 rounded-xl bg-white border border-arena text-tinta focus:outline-none focus:ring-2 focus:ring-selva"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label for="tema" class="block text-sm font-semibold text-selva mb-1.5">
+                  ¿En qué podemos apoyarte?
+                </label>
+                <select
+                  id="tema"
+                  name="tema"
+                  class="w-full px-4 py-3 rounded-xl bg-white border border-arena text-tinta focus:outline-none focus:ring-2 focus:ring-selva"
+                >
+                  <option value="Croquis preliminar de terreno">Croquis preliminar de terreno (Topografía técnica)</option>
+                  <option value="Orientación informativa en temas ejidales">Orientación informativa en temas ejidales</option>
+                  <option value="Construcción y Bioconstrucción Maya">Construcción y Bioconstrucción Maya (Obra / Chukum / Huano)</option>
+                  <option value="Apoyo e interpretación Español–Maya">Apoyo e interpretación Español–Maya</option>
+                  <option value="Proyecto integral con enfoque de desarrollo sostenible">Proyecto integral con enfoque de desarrollo sostenible</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="mensaje" class="block text-sm font-semibold text-selva mb-1.5">
+                  Cuéntanos brevemente tu consulta
+                </label>
+                <textarea
+                  id="mensaje"
+                  name="mensaje"
+                  rows="3"
+                  required
+                  placeholder="Describe brevemente qué necesitas ubicar, revisar, construir o traducir..."
+                  class="w-full px-4 py-3 rounded-xl bg-white border border-arena text-tinta focus:outline-none focus:ring-2 focus:ring-selva"
+                ></textarea>
+              </div>
+
+              <!-- Nota de configuración del número de WhatsApp -->
+              <p class="text-xs text-tinta/70">
+                Al presionar el botón se abrirá WhatsApp con tu consulta lista para enviar a <strong>Betik Naaj</strong>.
+              </p>
+
+              <button
+                type="submit"
+                class="w-full inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-xl bg-selva text-white font-semibold text-base hover:bg-milpa transition-colors shadow-md cursor-pointer"
+              >
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z" />
+                </svg>
+                Enviar consulta por WhatsApp
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       8. FOOTER INSTITUCIONAL
+       ========================================================= -->
+  <footer class="bg-selva text-white/90 py-12 border-t border-milpa/30">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-6 pb-8 border-b border-white/15">
+        <div>
+          <span class="font-serif font-bold text-2xl text-white">Betik Naaj</span>
+          <p class="text-sm text-caliza/85 mt-1">
+            Territorio, Construcción y Lengua Maya · <em>Construyendo certeza, hogar y sostenibilidad en Yucatán.</em>
+          </p>
+        </div>
+        <div class="text-sm text-caliza/90">
+          <span class="inline-block px-3.5 py-1.5 rounded-full bg-white/10 font-medium">
+            Ma'alob k'iin · Atención bilingüe español – maaya t'aan
+          </span>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 text-xs text-white/75">
+        <p>
+          © <span id="year"></span> Betik Naaj · Ismael Dzul May. Todos los derechos reservados.
+        </p>
+        <p class="max-w-xl">
+          Aviso: Servicios de croquis preliminares de referencia visual, orientación ejidal de carácter informativo, construcción tradicional/residencial ligera e interpretación lingüística. No sustituyen actos jurídicos ni ingeniería colegiada.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       JAVASCRIPT LIMPIO (MENÚ MÓVIL Y ENLACE DIRECTO WHATSAPP)
+       ========================================================= -->
+  <script>
+    // 1. Año actual automático en el footer
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // 2. Control del menú hamburguesa en dispositivos móviles
+    const menuToggle = document.getElementById('menu-toggle');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const iconOpen = document.getElementById('icon-open');
+    const iconClose = document.getElementById('icon-close');
+    const mobileLinks = document.querySelectorAll('.mobile-link');
+
+    function toggleMobileMenu() {
+      const isHidden = mobileMenu.classList.contains('hidden');
+      if (isHidden) {
+        mobileMenu.classList.remove('hidden');
+        iconOpen.classList.add('hidden');
+        iconClose.classList.remove('hidden');
+        menuToggle.setAttribute('aria-expanded', 'true');
+      } else {
+        mobileMenu.classList.add('hidden');
+        iconOpen.classList.remove('hidden');
+        iconClose.classList.add('hidden');
+        menuToggle.setAttribute('aria-expanded', 'false');
+      }
+    }
+
+    menuToggle.addEventListener('click', toggleMobileMenu);
+
+    // Cerrar menú móvil al hacer clic en cualquier enlace
+    mobileLinks.forEach((link) => {
+      link.addEventListener('click', () => {
+        if (!mobileMenu.classList.contains('hidden')) {
+          toggleMobileMenu();
+        }
+      });
+    });
+
+    // 3. Generador dinámico de mensaje prellenado hacia WhatsApp
+    // NOTA: Reemplaza el número '529990000000' con tu número real de WhatsApp (52 + 10 dígitos)
+    const WHATSAPP_NUMBER = '529990000000';
+    const whatsappForm = document.getElementById('whatsapp-form');
+
+    whatsappForm.addEventListener('submit', function (event) {
+      event.preventDefault();
+
+      const nombre = document.getElementById('nombre').value.trim();
+      const municipio = document.getElementById('municipio').value.trim();
+      const tema = document.getElementById('tema').value;
+      const mensaje = document.getElementById('mensaje').value.trim();
+
+      const partesMensaje = [
+        "Ma'alob k'iin, Betik Naaj. Me gustaría realizar una consulta:",
+        nombre ? `• Nombre: ${nombre}` : null,
+        municipio ? `• Lugar/Municipio: ${municipio}` : null,
+        `• Tema: ${tema}`,
+        `• Detalle: ${mensaje}`
+      ].filter(Boolean);
+
+      const textoCodificado = encodeURIComponent(partesMensaje.join('\n'));
+      const urlWhatsApp = `https://wa.me/${WHATSAPP_NUMBER}?text=${textoCodificado}`;
+
+      window.open(urlWhatsApp, '_blank', 'noopener,noreferrer');
+    });
+  </script>
+</body>
+</html>
